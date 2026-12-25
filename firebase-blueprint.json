@@ -1,0 +1,194 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil privat al utilizatorului Exydus, planul activ, preferințe de confidențialitate și cod de invitație.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 180 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["member", "staff", "admin", "fondator"] },
+        "plan": { "type": "string", "enum": ["free", "plus", "premium", "ultra"] },
+        "suspended": { "type": "boolean" },
+        "referredBy": { "type": "string", "maxLength": 128 },
+        "privacySaveHistory": { "type": "boolean" },
+        "privacyCloudSync": { "type": "boolean" },
+        "privacyMarketing": { "type": "boolean" },
+        "privacyProfileVisible": { "type": "boolean" },
+        "preferredLanguage": { "type": "string", "maxLength": 12 },
+        "aiRequestsToday": { "type": "integer" },
+        "aiTokensTotal": { "type": "integer" },
+        "imagesToday": { "type": "integer" },
+        "videosToday": { "type": "integer" },
+        "usageDay": { "type": "string", "maxLength": 16 },
+        "lastActiveAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Document de încredere care atestă rolul de Fondator.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 180 },
+        "role": { "type": "string", "enum": ["fondator"] },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "grantedAt"]
+    },
+    "CollectionEntry": {
+      "title": "CollectionEntry",
+      "description": "Creație salvată în colecția personală Exydus.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["image", "svg", "video", "code", "prompt", "chat"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 300 },
+        "prompt": { "type": "string", "maxLength": 1000 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "textContent": { "type": "string", "maxLength": 12000 },
+        "codeContent": { "type": "string", "maxLength": 25000 },
+        "svgContent": { "type": "string", "maxLength": 40000 },
+        "aspectRatio": { "type": "string", "maxLength": 12 },
+        "favorite": { "type": "boolean" },
+        "tags": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "kind", "title", "favorite", "createdAt", "updatedAt"]
+    },
+    "SiteSetting": {
+      "title": "SiteSetting",
+      "description": "Setări globale publicate de Fondator (announcement, platform/maintenance, plans).",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string", "maxLength": 240 },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "maintenanceMode": { "type": "boolean" },
+        "maintenanceMessage": { "type": "string", "maxLength": 240 },
+        "plans": { "type": "object" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["updatedBy", "updatedAt"]
+    },
+    "PromoCode": {
+      "title": "PromoCode",
+      "description": "Coduri promoționale create și gestionate de Fondator.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[A-Z0-9_\\-]+$" },
+        "discountPercent": { "type": "integer" },
+        "maxUses": { "type": "integer" },
+        "usedCount": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "planScope": { "type": "string", "enum": ["all", "plus", "premium", "ultra"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountPercent", "maxUses", "usedCount", "active", "planScope", "createdBy", "createdAt"]
+    },
+    "ExpenseEntry": {
+      "title": "ExpenseEntry",
+      "description": "Cheltuieli reale introduse de Fondator (server, API, marketing, domenii).",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["api", "hosting", "marketing", "altele"] },
+        "amountRon": { "type": "number" },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "amountRon", "createdBy", "createdAt"]
+    },
+    "WaitlistEntry": {
+      "title": "WaitlistEntry",
+      "description": "Înscriere pe lista de așteptare înainte de lansarea completă.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 180 },
+        "name": { "type": "string", "maxLength": 80 },
+        "interest": { "type": "string", "maxLength": 160 },
+        "referredBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "FeedbackEntry": {
+      "title": "FeedbackEntry",
+      "description": "Feedback trimis de utilizatori către echipa Exydus.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "enum": ["bug", "idee", "viteza", "design", "altele"] },
+        "rating": { "type": "integer" },
+        "message": { "type": "string", "minLength": 3, "maxLength": 1000 },
+        "userEmail": { "type": "string", "maxLength": 180 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "resolved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "rating", "message", "resolved", "createdAt"]
+    },
+    "NewsArticle": {
+      "title": "NewsArticle",
+      "description": "Articol oficial publicat în EXYDUS News de Fondator.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "summary": { "type": "string", "minLength": 2, "maxLength": 320 },
+        "body": { "type": "string", "minLength": 2, "maxLength": 6000 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "summary", "body", "authorName", "createdBy", "createdAt"]
+    },
+    "StatusIncident": {
+      "title": "StatusIncident",
+      "description": "Incident tehnic afișat pe pagina EXYDUS Status.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "severity": { "type": "string", "enum": ["minor", "major", "mentenanta"] },
+        "status": { "type": "string", "enum": ["investigare", "monitorizare", "rezolvat"] },
+        "details": { "type": "string", "maxLength": 1000 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "severity", "status", "createdBy", "createdAt"]
+    },
+    "ChangelogEntry": {
+      "title": "ChangelogEntry",
+      "description": "Istoricul actualizărilor platformei EXYDUS.",
+      "type": "object",
+      "properties": {
+        "version": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "notes": { "type": "string", "minLength": 2, "maxLength": 1200 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["version", "title", "notes", "createdBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Profil privat utilizator." },
+    "/users/{userId}/collections/{itemId}": { "schema": { "$ref": "#/entities/CollectionEntry" }, "description": "Colecția utilizatorului." },
+    "/admins/{userId}": { "schema": { "$ref": "#/entities/AdminMarker" }, "description": "Marker rol Fondator." },
+    "/settings/{settingId}": { "schema": { "$ref": "#/entities/SiteSetting" }, "description": "Configurație globală Exydus." },
+    "/promos/{promoId}": { "schema": { "$ref": "#/entities/PromoCode" }, "description": "Coduri promoționale." },
+    "/expenses/{expenseId}": { "schema": { "$ref": "#/entities/ExpenseEntry" }, "description": "Cheltuieli reale Fondator." },
+    "/waitlist/{entryId}": { "schema": { "$ref": "#/entities/WaitlistEntry" }, "description": "Lista de așteptare." },
+    "/feedback/{entryId}": { "schema": { "$ref": "#/entities/FeedbackEntry" }, "description": "Feedback utilizatori." },
+    "/news/{articleId}": { "schema": { "$ref": "#/entities/NewsArticle" }, "description": "Articole EXYDUS News." },
+    "/incidents/{incidentId}": { "schema": { "$ref": "#/entities/StatusIncident" }, "description": "Incidente tehnice." },
+    "/changelog/{entryId}": { "schema": { "$ref": "#/entities/ChangelogEntry" }, "description": "Istoricul actualizărilor." }
+  }
+}

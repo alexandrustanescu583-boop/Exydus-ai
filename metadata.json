@@ -1,0 +1,6 @@
+{
+  "name": "Exydus",
+  "description": "Exydus — Chatbot spațial în mod negru și alb, studio creativ pentru imagini SVG, animații video WebM, laborator de cod și colecție unificată de creații.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

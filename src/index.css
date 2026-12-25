@@ -1,0 +1,826 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f4f4f5;
+  --border-hairline: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #050506;
+  --bg-surface: #0b0b0e;
+  --bg-elevated: #121216;
+  --border-hairline: #1f1f24;
+  --border-strong: #2e2e36;
+  --text-primary: #f4f4f6;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.45);
+}
+
+/* Smooth focus visibility */
+:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle glass surface for cosmic overlays */
+.exydus-surface {
+  background-color: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+/* Kinetic Login & 6-Digit Orbital Verification Animations */
+@keyframes exydusStepIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes exydusBoxPop {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) rotate(-6deg) scale(0.82);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-4px) rotate(1deg) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes exydusOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes exydusPetalIn {
+  0% {
+    opacity: 0;
+    transform: translateY(48px) scale(0.5);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes exydusShake {
+  0%, 100% { transform: translateX(0); }
+  14% { transform: translateX(-9px); }
+  28% { transform: translateX(8px); }
+  42% { transform: translateX(-7px); }
+  56% { transform: translateX(6px); }
+  72% { transform: translateX(-3px); }
+  86% { transform: translateX(2px); }
+}
+
+@keyframes exydusBadgePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) rotate(-45deg);
+  }
+  62% {
+    opacity: 1;
+    transform: scale(1.1) rotate(6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes exydusCheckDraw {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes exydusEnvelopeBob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+
+@keyframes exydusWaveDrift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-18px); }
+}
+
+.exydus-step-in {
+  animation: exydusStepIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.exydus-box-pop {
+  animation: exydusBoxPop 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.exydus-orbit-spin {
+  animation: exydusOrbitSpin 1.15s linear infinite;
+}
+
+.exydus-petal-in {
+  animation: exydusPetalIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.exydus-shake {
+  animation: exydusShake 460ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.exydus-badge-pop {
+  animation: exydusBadgePop 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.exydus-check-draw {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: exydusCheckDraw 420ms 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.exydus-envelope-bob {
+  animation: exydusEnvelopeBob 3.2s ease-in-out infinite;
+}
+
+.exydus-wave-drift {
+  animation: exydusWaveDrift 11s ease-in-out infinite;
+}
+
+@keyframes exydusDockIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.exydus-dock-in {
+  animation: exydusDockIn 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Page Scatter-and-Assemble Choreography (Signup & Google Connect) */
+@keyframes exydusAssembleBackdrop {
+  0% {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  12% {
+    opacity: 1;
+    backdrop-filter: blur(10px);
+  }
+  72% {
+    opacity: 1;
+    backdrop-filter: blur(6px);
+  }
+  100% {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+}
+
+@keyframes exydusAssembleCore {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(-25deg);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1.14) rotate(4deg);
+  }
+  36% {
+    opacity: 1;
+    transform: scale(0.96) rotate(0deg);
+  }
+  72% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6) rotate(10deg);
+  }
+}
+
+@keyframes exydusAssembleRing {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  20% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(7.5);
+  }
+}
+
+@keyframes exydusShardBurst {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.32) rotate(0deg);
+  }
+  26% {
+    opacity: 1;
+    transform: translate3d(var(--bx), var(--by), 0) scale(1.06) rotate(var(--br));
+  }
+  52% {
+    opacity: 1;
+    transform: translate3d(calc(var(--bx) * 1.04), calc(var(--by) * 1.04), 0) scale(1) rotate(var(--br));
+  }
+  84% {
+    opacity: 0.92;
+    transform: translate3d(var(--tx), var(--ty), 0) scale(0.94) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx), var(--ty), 0) scale(0.84) rotate(0deg);
+  }
+}
+
+@keyframes exydusHeaderAssemble {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -34px, 0) scale(0.97);
+  }
+  55% {
+    opacity: 0.35;
+    transform: translate3d(0, -14px, 0) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes exydusMainAssemble {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.955);
+  }
+  50% {
+    opacity: 0.25;
+    transform: translate3d(0, 14px, 0) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes exydusDockTileLand {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--sx, 0px), var(--sy, 46px), 0) rotate(var(--sr, 0deg)) scale(0.5);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -6px, 0) rotate(0deg) scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes exydusRulesEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 56px, 0) scale(0.94);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes exydusRulesExit {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  30% {
+    opacity: 1;
+    transform: translate3d(0, -5px, 0) scale(1.015);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 48px, 0) scale(0.92);
+  }
+}
+
+@keyframes exydusCheckPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-20deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.exydus-assemble-backdrop {
+  animation: exydusAssembleBackdrop 1650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.exydus-assemble-core {
+  animation: exydusAssembleCore 1500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.exydus-assemble-ring {
+  animation: exydusAssembleRing 1150ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.exydus-shard {
+  animation: exydusShardBurst 1480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.exydus-header-assemble {
+  animation: exydusHeaderAssemble 1250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.exydus-main-assemble {
+  animation: exydusMainAssemble 1350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.exydus-dock-tile-land {
+  animation: exydusDockTileLand 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.exydus-rules-enter {
+  animation: exydusRulesEnter 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.exydus-rules-exit {
+  animation: exydusRulesExit 420ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.exydus-check-pop {
+  animation: exydusCheckPop 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes exydusMoodWord {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.exydus-mood-word {
+  animation: exydusMoodWord 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Signature EXYDUS Loaders (Fade Circles + Dots + Orbit) */
+@keyframes exydusLoaderRipple {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.22);
+  }
+  70% {
+    opacity: 0.24;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes exydusLoaderCore {
+  0%, 100% {
+    opacity: 0.75;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes exydusLoaderDot {
+  0%, 80%, 100% {
+    opacity: 0.28;
+    transform: translateY(0) scale(0.82);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1);
+  }
+}
+
+@keyframes exydusLoaderOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.exydus-loader-ripple {
+  animation: exydusLoaderRipple 1860ms cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.exydus-loader-core {
+  animation: exydusLoaderCore 1860ms ease-in-out infinite;
+}
+
+.exydus-loader-dot {
+  animation: exydusLoaderDot 1200ms ease-in-out infinite;
+}
+
+.exydus-loader-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: exydusLoaderOrbit 950ms linear infinite;
+}
+
+/* Glass Admin Dashboard (Staff / Admin / Fondator) */
+@keyframes exydusGlassShimmer {
+  0% {
+    background-position: -220% 0;
+  }
+  100% {
+    background-position: 220% 0;
+  }
+}
+
+@keyframes exydusGlassReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.exydus-glass-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 20%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0.04) 80%
+  );
+  background-size: 220% 100%;
+  animation: exydusGlassShimmer 1.35s ease-in-out infinite;
+}
+
+:root:not(.dark) .exydus-glass-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(15, 23, 42, 0.05) 20%,
+    rgba(15, 23, 42, 0.12) 50%,
+    rgba(15, 23, 42, 0.05) 80%
+  );
+  background-size: 220% 100%;
+}
+
+.exydus-glass-reveal {
+  animation: exydusGlassReveal 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Glass Subscription Upgrade Card ("Abonamente EXYDUS") */
+@keyframes exydusPlanSheetRise {
+  0% {
+    opacity: 0;
+    transform: translateY(38px) scale(0.96);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes exydusPlanConfirmIn {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.exydus-plan-sheet-enter {
+  animation: exydusPlanSheetRise 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.exydus-plan-confirm-enter {
+  animation: exydusPlanConfirmIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Thermal Receipt Printer Checkout */
+@keyframes exydusReceiptFeed {
+  0% {
+    transform: translateY(-96%);
+    opacity: 0.2;
+  }
+  18% {
+    transform: translateY(-76%);
+    opacity: 1;
+  }
+  34% {
+    transform: translateY(-58%);
+  }
+  52% {
+    transform: translateY(-38%);
+  }
+  70% {
+    transform: translateY(-18%);
+  }
+  86% {
+    transform: translateY(-5%);
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+.exydus-receipt-paper {
+  animation: exydusReceiptFeed 1250ms cubic-bezier(0.25, 0.85, 0.35, 1) both;
+}
+
+.exydus-receipt-edge {
+  background-image:
+    linear-gradient(135deg, transparent 50%, #f5f5f4 50%),
+    linear-gradient(225deg, transparent 50%, #f5f5f4 50%);
+  background-position: top left;
+  background-repeat: repeat-x;
+  background-size: 14px 10px;
+}
+
+/* Kinetic Continue with Google Button (Mobile + Desktop 60fps) */
+@keyframes exydusGoogleRingSpin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes exydusGoogleSheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  52% {
+    transform: translateX(250%) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(250%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes exydusGoogleEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes exydusGoogleFloat {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.1) rotate(-6deg);
+  }
+}
+
+@keyframes exydusGooglePop {
+  0% {
+    transform: scale(0.94);
+  }
+  55% {
+    transform: scale(1.035);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes exydusGoogleOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes exydusGoogleRipple {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+
+.exydus-google-enter {
+  animation: exydusGoogleEnter 480ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+.exydus-google-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 240%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    #4285f4 0deg 72deg,
+    #ea4335 72deg 144deg,
+    #fbbc05 144deg 216deg,
+    #34a853 216deg 288deg,
+    #4285f4 288deg 360deg
+  );
+  animation: exydusGoogleRingSpin 3.4s linear infinite;
+}
+
+.exydus-google-sheen {
+  animation: exydusGoogleSheen 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.exydus-google-g-float {
+  animation: exydusGoogleFloat 3s ease-in-out infinite;
+}
+
+.exydus-google-pop {
+  animation: exydusGooglePop 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.exydus-google-orbit {
+  animation: exydusGoogleOrbit 0.9s linear infinite;
+}
+
+.exydus-google-ripple {
+  animation: exydusGoogleRipple 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Tactile Press Burst Sequence on "Continuă cu Google" */
+@keyframes exydusGoogleWave {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.24, 1.85);
+  }
+}
+
+@keyframes exydusGoogleParticle {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(0px, 0px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--gx, 0px), var(--gy, -40px)) scale(0.2);
+  }
+}
+
+@keyframes exydusGoogleProgress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+@keyframes exydusGoogleCheckDraw {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.exydus-google-wave {
+  animation: exydusGoogleWave 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.exydus-google-particle {
+  animation: exydusGoogleParticle 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.exydus-google-progress {
+  animation: exydusGoogleProgress 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.exydus-google-check-draw {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: exydusGoogleCheckDraw 360ms cubic-bezier(0.22, 1, 0.36, 1) 40ms forwards;
+}
+
+
+
+
+
